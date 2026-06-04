@@ -1,8 +1,12 @@
-from pages.home_page import HomePage
-from pages.cart_page import CartPage
+from pages.base_page import BasePage
+
+from pages.login_page import LoginPage
+from pages.settings_page import SettingsPage
+from pages.community_page import CommunityPage
 
 class Application:
     def __init__(self, driver):
-        # Page Objects
-        self.home_page = HomePage(driver)
-        self.cart_page = CartPage(driver)
+        self.base_page = BasePage(driver)
+        self.login_page = LoginPage(driver)
+        self.settings_page = SettingsPage(driver)
+        self.community_page = CommunityPage(driver)
