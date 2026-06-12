@@ -1,13 +1,29 @@
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 from app.application import Application
 
 
 def browser_init(context):
-    """Firefox version for Task 3"""
-    context.driver = webdriver.Firefox()      # ← Using Firefox
+    """BrowserStack - Windows Chrome (Task 4)"""
+    bs_username = "jorelrippon_dWjkHf"
+    bs_access_key = "XdxuunbrDKGdeK7rWP8T"
+
+    options = Options()
+    options.set_capability('browserName', 'Chrome')
+    options.set_capability('browserVersion', 'latest')
+    options.set_capability('os', 'Windows')
+    options.set_capability('osVersion', '11')
+    options.set_capability('name', 'Scenario 6 Test')
+    options.set_capability('build', 'Internship Task 4')
+
+    context.driver = webdriver.Remote(
+        command_executor=f'https://{bs_username}:{bs_access_key}@hub-cloud.browserstack.com/wd/hub',
+        options=options
+    )
+
     context.driver.maximize_window()
     context.app = Application(context.driver)
-    print("✅ Firefox started successfully")
+    print("✅ Test running on BrowserStack (Windows Chrome)")
 
 
 def before_scenario(context, scenario):
@@ -19,6 +35,6 @@ def after_scenario(context, scenario):
     if hasattr(context, 'driver') and context.driver is not None:
         try:
             context.driver.quit()
-            print("✅ Browser closed")
+            print("✅ Browser closed on BrowserStack")
         except:
             pass
