@@ -1,6 +1,7 @@
 from behave import given, when, then
 from app.application import Application
-
+import time
+from selenium.common.exceptions import TimeoutException
 
 @given('user is on the Reelly sign-in page')
 def step_open_signin_page(context):
@@ -19,6 +20,7 @@ def step_login(context):
 
 @when('user clicks on the "Settings" option')
 def step_click_settings(context):
+    time.sleep(2)
     context.app.settings_page.click_settings()
 
 
