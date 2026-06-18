@@ -1,10 +1,11 @@
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from app.application import Application
+import allure
 
 
 def browser_init(context):
-    """BrowserStack - Windows Chrome (Task 4)"""
+    """BrowserStack - Windows Chrome"""
     bs_username = "jorelrippon_dWjkHf"
     bs_access_key = "XdxuunbrDKGdeK7rWP8T"
 
@@ -28,6 +29,8 @@ def browser_init(context):
 
 def before_scenario(context, scenario):
     print('\nStarted scenario: ', scenario.name)
+    allure.dynamic.feature(scenario.feature.name)
+    allure.dynamic.story(scenario.name)
     browser_init(context)
 
 
